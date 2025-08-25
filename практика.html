@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Щенин Артем ИТ11, Вариант 21</title>
+  <style>
+    body {
+      margin: 20px;
+      font-family: Arial;
+      max-width: 800px;
+      background: white;
+      color: black;
+    }
+    h1 {
+      text-align: center;
+      font-size: 20px;
+      border-bottom: 1px solid black;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    section {
+      border: 1px solid black;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .task-condition {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .input-group {
+      margin-bottom: 10px;
+    }
+    label {
+      display: inline-block;
+      min-width: 30px;
+    }
+    input {
+      padding: 5px;
+      border: 1px solid black;
+      width: 60px;
+    }
+    button {
+      padding: 5px 10px;
+      background: white;
+      color: black;
+      border: 1px solid black;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid black;
+      font-family: monospace;
+      min-height: 100px;
+      overflow: auto;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Щенин Артем ИТ11, Вариант 21</h1>
+
+  <section id="task1">
+    <h2>Задача 1</h2>
+    <div class="task-condition">
+      1. Даны четыре точки на числовой прямой A, B, C и D, причём A ≤ B, C ≤ D. 
+      Найти длину пересечения отрезков AB и CD.
+    </div>
+    
+    <div class="input-group">
+      <label>A: <input id="t1a" type="number"></label>
+      <label>B: <input id="t1b" type="number"></label>
+      <label>C: <input id="t1c" type="number"></label>
+      <label>D: <input id="t1d" type="number"></label>
+      <button onclick="task1()">Вычислить</button>
+    </div>
+    
+    <div class="output" id="t1output"></div>
+  </section>
+
+  <section id="task2">
+    <h2>Задача 2</h2>
+    <div class="task-condition">
+      2. Дано натуральное число n. Напечатать треугольник Паскаля, состоящий из n строк.
+    </div>
+    
+    <div class="input-group">
+      <label>n: <input id="t2n" type="number"></label>
+      <button onclick="task2()">Построить</button>
+    </div>
+    
+    <div class="output" id="t2output"></div>
+  </section>
+
+  <section id="task3">
+    <h2>Задача 3</h2>
+    <div class="task-condition">
+      3. Даны два массива A и B по N целочисленных элементов в каждом. Элементы каждого массива не повторяются. 
+      Считая A и B множествами элементов, найти их симметрическую разность.
+    </div>
+    
+    <div class="input-group">
+      <label>N: <input id="t3n" type="number"></label>
+      <button onclick="task3()">Найти</button>
+    </div>
+    
+    <div class="output" id="t3output"></div>
+  </section>
+
+  <section id="task4">
+    <h2>Задача 4</h2>
+    <div class="task-condition">
+      4. Дано натуральные числа n и k, два целочисленных массива x и y по k элементов (от 1 до n).
+      Пары (x₁,y₁)...(xₖ,yₖ) - координаты ферзей на доске n×n. Найти клетки, не находящиеся под боем.
+    </div>
+    
+    <div class="input-group">
+      <label>n: <input id="t4n" type="number"></label>
+      <label>k: <input id="t4k" type="number"></label>
+    </div>
+    
+    <div class="input-group">
+      <label>x: <input id="t4x" type="text" style="width:120px"></label>
+      <label>y: <input id="t4y" type="text" style="width:120px"></label>
+      <button onclick="task4()">Найти</button>
+    </div>
+    
+    <div class="output" id="t4output"></div>
+  </section>
+
+  <script>
+    function task1() {
+      var a = parseFloat(document.getElementById('t1a').value);
+      var b = parseFloat(document.getElementById('t1b').value);
+      var c = parseFloat(document.getElementById('t1c').value);
+      var d = parseFloat(document.getElementById('t1d').value);
+      
+      if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) {
+        document.getElementById('t1output').textContent = 'Введите все числа';
+        return;
+      }
+      
+      var start, end;
+      if (a > c) {
+        start = a;
+      } else {
+        start = c;
+      }
+      
+      if (b < d) {
+        end = b;
+      } else {
+        end = d;
+      }
+      
+      var length = end - start;
+      if (length < 0) {
+        length = 0;
+      }
+      
+      document.getElementById('t1output').textContent = 'Длина пересечения: ' + length;
+    }
+
+    function task2() {
+      var n = parseInt(document.getElementById('t2n').value);
+      var output = document.getElementById('t2output');
+      
+      if (n < 1 || isNaN(n)) {
+        output.textContent = 'Введите число больше 0';
+        return;
+      }
+      
+      var result = '';
+      
+      for (var i = 0; i < n; i++) {
+        var number = 1;
+        var row = '';
+        
+        for (var j = 0; j <= i; j++) {
+          row += number + ' ';
+          number = number * (i - j) / (j + 1);
+        }
+        
+        result += row + '\n';
+      }
+      
+      output.textContent = result;
+    }
+
+    function task3() {
+      var n = parseInt(document.getElementById('t3n').value);
+      var output = document.getElementById('t3output');
+      
+      if (n < 1 || isNaN(n)) {
+        output.textContent = 'Введите число больше 0';
+        return;
+      }
+      
+      var A = [];
+      var B = [];
+      
+      while (A.length < n) {
+        var num = Math.floor(Math.random() * 100) - 50;
+        var found = false;
+        
+        for (var i = 0; i < A.length; i++) {
+          if (A[i] === num) {
+            found = true;
+            break;
+          }
+        }
+        
+        if (!found) {
+          A.push(num);
+        }
+      }
+      
+      while (B.length < n) {
+        var num = Math.floor(Math.random() * 100) - 50;
+        var found = false;
+        
+        for (var i = 0; i < B.length; i++) {
+          if (B[i] === num) {
+            found = true;
+            break;
+          }
+        }
+        
+        if (!found) {
+          B.push(num);
+        }
+      }
+      
+      var onlyA = [];
+      for (var i = 0; i < A.length; i++) {
+        var found = false;
+        
+        for (var j = 0; j < B.length; j++) {
+          if (A[i] === B[j]) {
+            found = true;
+            break;
+          }
+        }
+        
+        if (!found) {
+          onlyA.push(A[i]);
+        }
+      }
+      
+      var onlyB = [];
+      for (var i = 0; i < B.length; i++) {
+        var found = false;
+        
+        for (var j = 0; j < A.length; j++) {
+          if (B[i] === A[j]) {
+            found = true;
+            break;
+          }
+        }
+        
+        if (!found) {
+          onlyB.push(B[i]);
+        }
+      }
+      
+      var result = onlyA.concat(onlyB);
+      
+      output.textContent = 'Массив A: ' + A.join(', ') + '\n' +
+                          'Массив B: ' + B.join(', ') + '\n' +
+                          'Элементы только в A: ' + (onlyA.length > 0 ? onlyA.join(', ') : 'нет') + '\n' +
+                          'Элементы только в B: ' + (onlyB.length > 0 ? onlyB.join(', ') : 'нет') + '\n' +
+                          'Симметрическая разность: ' + (result.length > 0 ? result.join(', ') : 'нет');
+    }
+
+    function task4() {
+      var n = parseInt(document.getElementById('t4n').value);
+      var k = parseInt(document.getElementById('t4k').value);
+      var xStr = document.getElementById('t4x').value;
+      var yStr = document.getElementById('t4y').value;
+      var output = document.getElementById('t4output');
+      
+      if (isNaN(n) || isNaN(k) || n < 1 || k < 1) {
+        output.textContent = 'Введите корректные значения n и k';
+        return;
+      }
+      
+      var xArr = xStr.split(',');
+      var yArr = yStr.split(',');
+      
+      if (xArr.length !== k || yArr.length !== k) {
+        output.textContent = 'Количество координат должно быть равно k';
+        return;
+      }
+      
+      var x = [];
+      var y = [];
+      
+      for (var i = 0; i < k; i++) {
+        var numX = parseInt(xArr[i]);
+        var numY = parseInt(yArr[i]);
+        
+        if (isNaN(numX) || isNaN(numY) || numX < 1 || numX > n || numY < 1 || numY > n) {
+          output.textContent = 'Координаты должны быть числами от 1 до n';
+          return;
+        }
+        
+        x.push(numX);
+        y.push(numY);
+      }
+      
+      var board = [];
+      for (var i = 0; i < n; i++) {
+        board[i] = [];
+        for (var j = 0; j < n; j++) {
+          board[i][j] = true;
+        }
+      }
+      
+      for (var q = 0; q < k; q++) {
+        var qx = x[q] - 1;
+        var qy = y[q] - 1;
+        
+        for (var i = 0; i < n; i++) {
+          board[qx][i] = false;
+          board[i][qy] = false;
+        }
+        
+        for (var i = 0; i < n; i++) {
+          for (var j = 0; j < n; j++) {
+            if (Math.abs(i - qx) === Math.abs(j - qy)) {
+              board[i][j] = false;
+            }
+          }
+        }
+      }
+      
+      var safeCells = [];
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          if (board[i][j]) {
+            safeCells.push('(' + (i+1) + ',' + (j+1) + ')');
+          }
+        }
+      }
+      
+      var queens = '';
+      for (var i = 0; i < k; i++) {
+        queens += '(' + x[i] + ',' + y[i] + ')';
+        if (i < k-1) queens += ', ';
+      }
+      
+      output.textContent = 'Ферзи: ' + queens + '\n' +
+                          'Безопасные клетки: ' + (safeCells.length > 0 ? safeCells.join(' ') : 'Нет');
+    }
+  </script>
+</body>
+</html>
